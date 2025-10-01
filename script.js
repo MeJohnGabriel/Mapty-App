@@ -65,10 +65,10 @@ class Cycling extends Workout {
     return this.speed;
   }
 }
-const run = new Running([39, -12], 5.2, 24, 142);
-const cycling = new Cycling([19, -23], 3, 42, 542);
-console.log(run);
-console.log(cycling);
+// const run = new Running([39, -12], 5.2, 24, 142);
+// const cycling = new Cycling([19, -23], 3, 42, 542);
+// console.log(run);
+// console.log(cycling);
 
 // >>>>>>>>>>>>>>>>>>>>>>>>
 // APPLICATION ARCHITECTURE
@@ -106,7 +106,7 @@ class App {
       `https://www.google.com/maps/place//@${latitude},${longitude},14.1z?entry=ttu&g_ep=EgoyMDI1MDkxNy4wIKXMDSoASAFQAw%3D%3D`
     );
     const coords = [latitude, longitude];
-    console.log(this);
+    // console.log(this);
 
     //Leaflet function
     this.#map = L.map('map').setView(coords, this.#mapZoomLevel);
@@ -115,7 +115,7 @@ class App {
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(this.#map);
 
-    //Handling clicks on map
+    //Handling clicks on map | This event list... triggers a mapclick event leaflet passes this e on _showform method as mapE
     this.#map.on('click', this._showForm.bind(this));
 
     //Rendering Marker here, because at this point the Map is already available
@@ -149,8 +149,8 @@ class App {
   }
 
   _newWorkout(e) {
-    const validInputs = (...inputs) =>
-      inputs.every(inp => Number.isFinite(inp));
+    //prettier-ignore
+    const validInputs = (...inputs) => inputs.every(inp => Number.isFinite(inp));
     const allPositives = (...inputs) => inputs.every(inp => inp > 0);
 
     e.preventDefault();
